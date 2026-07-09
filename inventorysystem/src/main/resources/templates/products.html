@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products List</title>
+</head>
+<body>
+<h1>Inventory - Products</h1>
+<a href="/products/add">Add New Product</a>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Low Stock Alert</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.category}"></td>
+        <td th:text="${product.price}"></td>
+        <td th:text="${product.quantity}"></td>
+        <td th:text="${product.quantity <= product.lowStockThreshold} ? 'LOW STOCK' : 'OK'"></td>
+        <td><a th:href="@{/products/delete/{id}(id=${product.id})}">Delete</a></td>
+    </tr>
+</table>
+</body>
+</html>
